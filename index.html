@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draft 2027 - Liga Sorvetes Brisa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="coroa">♛</span>
+      <h1><span class="d1">DRAFT</span><span class="d2">2027</span></h1>
+      <p class="liga">LIGA SORVETES BRISA</p>
+    </div>
+
+    <div class="relogio" id="relogio">
+      <span class="relogio-rotulo" id="relogioRotulo">NA VEZ</span>
+      <strong id="timeDaVez">—</strong>
+      <span id="infoPick">Rodada 1 · Pick 1</span>
+    </div>
+
+    <div class="acoes">
+      <button id="btnSortear" type="button" class="destaque" hidden>📋 Informar sorteio</button>
+      <button id="btnDesfazer" type="button">↶ Desfazer</button>
+      <button id="btnReiniciar" type="button" class="perigo">Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="palco">
+    <!-- Potes / atletas disponíveis -->
+    <section class="painel painel-potes">
+      <h2>Atletas disponíveis</h2>
+      <div id="listaPotes" class="lista-potes"></div>
+    </section>
+
+    <!-- Times / campo -->
+    <section class="painel painel-times">
+      <div id="abasTimes" class="abas"></div>
+      <div id="areaCampos" class="area-campos"></div>
+    </section>
+
+    <!-- Sorteios + histórico de picks -->
+    <aside class="painel painel-historico">
+      <h2>Sorteios</h2>
+      <div id="sorteios" class="sorteios"></div>
+      <h2>Picks</h2>
+      <ol id="historico" class="historico"></ol>
+    </aside>
+  </main>
+
+  <!-- Modal para ver a arte do pote -->
+  <dialog id="modalPote">
+    <img id="modalImg" alt="Arte do pote" />
+    <button type="button" id="fecharModal">Fechar</button>
+  </dialog>
+
+  <!-- Modal do sorteio -->
+  <dialog id="modalSorteio" class="modal-sorteio">
+    <h3 id="sorteioTitulo">Sorteio</h3>
+    <ol id="sorteioLista" class="sorteio-lista"></ol>
+    <p class="aviso-sorteio">⚠ Informe o resultado do sorteio manual. As posições mudam a cada terço; confira antes de confirmar.</p>
+    <div class="modal-acoes">
+      <button type="button" id="fecharSorteio" class="secundario">Cancelar</button>
+      <button type="button" id="confirmarSorteio" disabled>Confirmar ordem</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

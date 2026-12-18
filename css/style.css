@@ -1,0 +1,890 @@
+/* ===== Draft 2027 - Liga Sorvetes Brisa ===== */
+:root {
+  --navy: #0d1b3d;
+  --navy-2: #16285a;
+  --gold: #e4b43c;
+  --gold-2: #f6d77a;
+  --bg: #eef2f8;
+  --card: #ffffff;
+  --texto: #0d1b3d;
+  --muted: #6b7590;
+  --ok: #2fbf71;
+  --erro: #e0473c;
+  --raio: 12px;
+  --sombra: 0 4px 14px rgba(13, 27, 61, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: linear-gradient(160deg, #f7f9fc 0%, var(--bg) 100%);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--navy);
+  transition: transform .1s, filter .15s;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button.perigo {
+  background: var(--erro);
+  color: #fff;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--navy);
+  border-bottom: 4px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.marca {
+  color: #fff;
+}
+
+.coroa {
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.marca h1 {
+  font-style: italic;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.marca .d1 {
+  color: #fff;
+}
+
+.marca .d2 {
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+.liga {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #c9d2ea;
+  margin-top: 4px;
+}
+
+.relogio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+  color: var(--navy);
+  padding: 8px 28px;
+  border-radius: 10px;
+  min-width: 260px;
+  text-align: center;
+}
+
+.relogio-rotulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.relogio strong {
+  font-size: 22px;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.relogio span:last-child {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.relogio.finalizado {
+  background: var(--ok);
+  color: #fff;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Palco ---------- */
+.palco {
+  display: grid;
+  grid-template-columns: 360px 1fr 250px;
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+
+.painel {
+  background: var(--card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 14px;
+  border: 2px solid rgba(228, 180, 60, .35);
+}
+
+.painel h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.painel-potes,
+.painel-historico {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+}
+
+/* ---------- Potes ---------- */
+.lista-potes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pote {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #dde3ef;
+}
+
+.pote.ativo {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px rgba(228, 180, 60, .25);
+}
+
+.pote.esgotado {
+  opacity: .45;
+}
+
+.pote-cabecalho {
+  display: flex;
+  align-items: stretch;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.pote-num {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.pote-nome {
+  background: var(--navy);
+  color: #fff;
+  padding: 6px 10px;
+  flex: 1;
+}
+
+.pote-ver {
+  background: var(--navy-2);
+  color: var(--gold);
+  border-radius: 0;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.pote-atletas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px 8px;
+  background: #f6f8fc;
+  min-height: 20px;
+}
+
+.pote-vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ---------- Figura do atleta (foto em cima, nome embaixo) ---------- */
+.figura {
+  --tam-foto: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  text-align: center;
+  filter: drop-shadow(0 3px 4px rgba(13, 27, 61, .35));
+}
+
+.figura-foto {
+  position: relative;
+  width: var(--tam-foto);
+  height: var(--tam-foto);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--navy);
+  background-repeat: no-repeat;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 800;
+  border: 3px solid var(--gold);
+  z-index: 1;
+}
+
+.figura-nome {
+  margin-top: -6px;
+  padding: 6px 6px 3px;
+  min-width: calc(var(--tam-foto) + 8px);
+  max-width: 100%;
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 2px solid var(--gold);
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.figura .badge-capitao {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  margin: 0;
+}
+
+.figura.arrastando {
+  opacity: .35;
+}
+
+.figura.selecionado .figura-foto {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.figura.selecionado .figura-nome {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.figura.bloqueado {
+  cursor: not-allowed;
+  filter: grayscale(.8) opacity(.5);
+}
+
+/* ---------- Abas dos times ---------- */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.aba {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #eef1f7;
+  color: var(--navy);
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 13px;
+  border: 2px solid transparent;
+}
+
+.aba small {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.aba.ativa {
+  background: var(--navy);
+  color: #fff;
+}
+
+.aba.ativa small {
+  color: var(--gold);
+}
+
+.aba.na-vez {
+  border-color: var(--gold);
+}
+
+.aba.seguir {
+  margin-left: auto;
+  font-style: normal;
+  text-transform: none;
+}
+
+/* ---------- Campo ---------- */
+.area-campos {
+  display: grid;
+  gap: 12px;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.area-campos.todos {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.bloco-time {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #dde3ef;
+  background: #f6f8fc;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.bloco-time.na-vez {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(228, 180, 60, .3);
+}
+
+.time-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 3px solid var(--cor-time, var(--gold));
+}
+
+.time-cor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.time-nome {
+  flex: 1;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  outline: none;
+  border-bottom: 1px dashed transparent;
+}
+
+.time-nome:focus {
+  border-bottom-color: var(--gold);
+}
+
+.time-contagem {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.tag-vez {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.campo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000 / 1345;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: #27a83b;
+  overflow: hidden;
+  touch-action: none;
+  transition: box-shadow .15s, filter .15s;
+}
+
+.campo.alvo {
+  box-shadow: inset 0 0 0 4px var(--gold);
+}
+
+.campo.over {
+  box-shadow: inset 0 0 0 6px #fff;
+  filter: brightness(1.08);
+}
+
+.campo.negado {
+  box-shadow: inset 0 0 0 6px var(--erro);
+}
+
+/* Atleta posicionado no campo */
+.ficha {
+  --tam-foto: clamp(80px, 4.2vw, 52px);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: calc(var(--tam-foto) * 1.7);
+  z-index: 2;
+  touch-action: none;
+}
+
+.ficha .figura-nome {
+  font-size: clamp(7px, .65vw, 10px);
+}
+
+.ficha.movendo {
+  cursor: grabbing;
+  z-index: 5;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45));
+}
+
+.ficha.capitao .figura-foto {
+  border-color: #fff;
+}
+
+.bloco-time.mini .ficha {
+  --tam-foto: clamp(20px, 2.1vw, 32px);
+}
+
+.bloco-time.mini .ficha .figura-nome {
+  font-size: clamp(6px, .55vw, 9px);
+  padding: 4px 3px 2px;
+}
+
+/* Resumo do elenco por pote */
+.elenco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.chip {
+  display: flex;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px dashed #c8d0e0;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip b {
+  color: var(--muted);
+}
+
+.chip.cheio {
+  border: 1px solid var(--gold);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.chip.capitao {
+  background: #fff8e3;
+}
+
+/* ---------- Histórico ---------- */
+.historico {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.historico li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  background: #f6f8fc;
+  border-radius: 6px;
+  border-left: 4px solid var(--gold);
+}
+
+.historico .num {
+  font-weight: 900;
+  color: var(--muted);
+  width: 26px;
+}
+
+.historico .quem {
+  flex: 1;
+}
+
+.historico .quem b {
+  display: block;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.historico .vazio {
+  color: var(--muted);
+  border: none;
+  background: none;
+}
+
+/* ---------- Modal ---------- */
+dialog {
+  border: none;
+  border-radius: var(--raio);
+  padding: 12px;
+  max-width: 90vw;
+  max-height: 92vh;
+  background: #fff;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgba(13, 27, 61, .7);
+}
+
+dialog img {
+  max-width: 100%;
+  max-height: 78vh;
+  display: block;
+  margin: 0 auto 10px;
+  border-radius: 8px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border-left: 4px solid var(--gold);
+  box-shadow: var(--sombra);
+  transition: transform .25s;
+  z-index: 100;
+  font-weight: 600;
+}
+
+.toast.visivel {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.erro {
+  border-left-color: var(--erro);
+}
+
+/* ---------- Sorteio / terços ---------- */
+button.destaque {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 0 0 2px var(--gold);
+  animation: pulsar 1.4s infinite;
+}
+
+@keyframes pulsar {
+  50% {
+    box-shadow: 0 0 0 6px rgba(228, 180, 60, .4);
+  }
+}
+
+.relogio.sorteio {
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.divisor-terco {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--navy);
+  padding: 6px 2px 0;
+  border-top: 1px dashed #c8d0e0;
+}
+
+.divisor-terco:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.divisor-terco small {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 4px;
+}
+
+.badge-capitao {
+  margin-left: auto;
+  background: var(--gold);
+  color: var(--navy);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.slot.capitao {
+  background: #fff8e3;
+}
+
+.sorteios {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.terco {
+  background: #f6f8fc;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.terco.pendente {
+  opacity: .6;
+}
+
+.terco-titulo {
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.terco-titulo small {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: none;
+}
+
+.terco-vazio {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.terco-posicoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.terco-posicoes b {
+  color: #b8891c;
+}
+
+.ordem-pote {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.ordem-rotulo {
+  font-weight: 800;
+  color: var(--muted);
+  width: 28px;
+  font-size: 10px;
+}
+
+.ordem-item {
+  background: #fff;
+  border: 1px solid #dde3ef;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ordem-item.feito {
+  background: #e1e6f0;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.ordem-item.atual {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.modal-sorteio {
+  min-width: 340px;
+  padding: 20px;
+}
+
+.modal-sorteio h3 {
+  color: var(--navy);
+  margin-bottom: 14px;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.sorteio-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-height: 180px;
+}
+
+.sorteio-lista li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f6f8fc;
+  border-left: 6px solid var(--gold);
+  border-radius: 8px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  animation: entrar .4s ease-out;
+}
+
+.sorteio-lista .pos {
+  color: #b8891c;
+  font-size: 20px;
+  width: 34px;
+}
+
+.aviso-sorteio {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.sorteio-lista select {
+  flex: 1;
+  font: inherit;
+  font-style: normal;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 2px solid #dde3ef;
+  background: #fff;
+  color: var(--navy);
+}
+
+.sorteio-lista select.repetido {
+  border-color: var(--erro);
+  background: #fdecea;
+}
+
+.modal-acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+button.secundario {
+  background: #e1e6f0;
+  color: var(--navy);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1100px) {
+  .palco {
+    grid-template-columns: 340px 1fr;
+  }
+
+  .painel-historico {
+    grid-column: 1 / -1;
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .topo {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .acoes {
+    justify-content: center;
+  }
+
+  .palco {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-potes {
+    position: static;
+    max-height: 50vh;
+  }
+
+  .area-campos {
+    width: 100%;
+  }
+
+  .area-campos.todos {
+    grid-template-columns: 1fr;
+  }
+}
